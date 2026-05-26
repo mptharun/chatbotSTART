@@ -1,0 +1,381 @@
+/* Custom Styles for StartupAI Consultant Chatbot */
+
+/* Scrollbar Customization */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.4);
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(51, 65, 85, 0.4);
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(51, 65, 85, 0.7);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes typingPulse {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
+    50% { box-shadow: 0 0 12px 4px rgba(6, 182, 212, 0.2); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-zoom-in {
+    animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+/* Messages bubbles */
+.msg-bubble-user {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+    box-shadow: 0 4px 15px -3px rgba(6, 182, 212, 0.15);
+}
+
+.msg-bubble-bot {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 1);
+    box-shadow: 0 2px 8px -2px rgba(148, 163, 184, 0.08);
+}
+
+.dark .msg-bubble-bot {
+    background: #0f172a;
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    box-shadow: 0 4px 20px -6px rgba(0, 0, 0, 0.3);
+}
+
+/* Typing indicator dots */
+.typing-dot {
+    animation: typingPulse 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Markdown parsing output layout styles */
+.markdown-body h1, .markdown-body h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+.dark .markdown-body h1, .dark .markdown-body h2 {
+    color: #f8fafc;
+}
+.markdown-body h1 {
+    font-size: 1.25rem;
+    border-left: 3px solid #06b6d4;
+    padding-left: 0.75rem;
+}
+.markdown-body h2 {
+    font-size: 1.1rem;
+    color: #3b82f6;
+}
+.markdown-body p {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+    color: #334155;
+}
+.dark .markdown-body p {
+    color: #cbd5e1;
+}
+
+.markdown-body ul, .markdown-body ol {
+    margin-bottom: 0.75rem;
+    padding-left: 1.25rem;
+}
+.markdown-body ul {
+    list-style-type: disc;
+}
+.markdown-body ol {
+    list-style-type: decimal;
+}
+.markdown-body li {
+    margin-bottom: 0.25rem;
+    color: #475569;
+}
+.dark .markdown-body li {
+    color: #94a3b8;
+}
+
+.markdown-body strong {
+    font-weight: 600;
+    color: #0f172a;
+}
+.dark .markdown-body strong {
+    color: #f1f5f9;
+}
+
+.markdown-body code {
+    font-family: monospace;
+    font-size: 0.85em;
+    background: #f1f5f9;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.25rem;
+    color: #0f766e;
+}
+.dark .markdown-body code {
+    background: #1e293b;
+    color: #2dd4bf;
+}
+
+.markdown-body pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+    border: 1px solid #1e293b;
+}
+
+.markdown-body pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: 0.9em;
+}
+
+/* Custom Visual Component Styling */
+.visual-card {
+    border-radius: 1rem;
+    padding: 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    background: rgba(248, 250, 252, 0.6);
+}
+.dark .visual-card {
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.budget-bar {
+    height: 8px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    display: flex;
+}
+.dark .budget-bar {
+    background: #334155;
+}
+
+.tech-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 0.2rem;
+    transition: all 0.2s ease;
+}
+
+.timeline-step {
+    position: relative;
+    padding-left: 2rem;
+    padding-bottom: 1.5rem;
+}
+.timeline-step::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 4px;
+    bottom: -4px;
+    width: 2px;
+    background: #cbd5e1;
+}
+.dark .timeline-step::before {
+    background: #334155;
+}
+.timeline-step:last-child::before {
+    display: none;
+}
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px #cbd5e1;
+}
+.dark .timeline-dot {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 1px #334155;
+}
+
+/* Custom styles for glowing mic */
+.mic-listening {
+    color: #ef4444 !important;
+    animation: pulseGlow 1.5s infinite;
+}
+
+/* Suggestion Card Hover Animation */
+.suggest-card {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.suggest-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Interactive Timeline Status Colors & Animations */
+@keyframes statusPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
+    50% { box-shadow: 0 0 8px 3px rgba(99, 102, 241, 0.25); }
+}
+
+.timeline-dot-planned {
+    background: #94a3b8 !important;
+    box-shadow: 0 0 0 1px #cbd5e1 !important;
+}
+.dark .timeline-dot-planned {
+    background: #475569 !important;
+    box-shadow: 0 0 0 1px #334155 !important;
+}
+
+.timeline-dot-progress {
+    background: #6366f1 !important;
+    animation: statusPulse 1.5s infinite !important;
+}
+
+.timeline-dot-completed {
+    background: #10b981 !important;
+    box-shadow: 0 0 0 1px #a7f3d0 !important;
+}
+.dark .timeline-dot-completed {
+    box-shadow: 0 0 0 1px #064e3b !important;
+}
+
+/* Checklist Strike-through */
+.sandbox-checked {
+    text-decoration: line-through;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+}
+
+/* Form input controls in Sandbox */
+.sandbox-input {
+    font-size: 11px;
+    padding: 0.35rem 0.6rem;
+    background: rgba(241, 245, 249, 0.5);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 0.5rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+.dark .sandbox-input {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    color: #cbd5e1;
+}
+.sandbox-input:focus {
+    border-color: #06b6d4;
+    background: white;
+}
+.dark .sandbox-input:focus {
+    background: #0f172a;
+}
+
+/* Interactive Editable Budget Values */
+.editable-budget-val {
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(6, 182, 212, 0.4);
+    padding: 0 2px;
+}
+.editable-budget-val:hover {
+    color: #06b6d4;
+    background: rgba(6, 182, 212, 0.05);
+}
+
+/* PDF Print styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    aside, header, footer, #settingsModal, #toggleBlueprintBtn, #downloadPdfBtn, #clearChatBtn, #voiceInputBtn, .copy-btn {
+        display: none !important;
+    }
+    #sidebar, #blueprintCanvas {
+        display: none !important;
+    }
+    main {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    #chatScrollArea {
+        overflow: visible !important;
+        height: auto !important;
+        padding: 2rem !important;
+    }
+    .msg-bubble-bot, .msg-bubble-user {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: black !important;
+        padding: 0 !important;
+        margin-bottom: 2rem !important;
+        max-width: 100% !important;
+    }
+    .visual-card {
+        background: transparent !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+    }
+}
